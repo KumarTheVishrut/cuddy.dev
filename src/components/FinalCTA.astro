@@ -1,0 +1,19 @@
+---
+import WaitlistButton from './WaitlistButton.astro';
+---
+
+<section class="section-rule py-24 sm:py-36" aria-labelledby="final-cta-title">
+	<div class="blue-panel shell relative overflow-hidden border border-signal bg-signal px-6 py-16 text-white sm:px-12 lg:px-20 lg:py-24">
+		<div class="absolute right-0 top-0 h-full w-1 bg-white" aria-hidden="true"></div>
+		<p class="eyebrow">Final prescription</p>
+		<h2 id="final-cta-title" class="section-title mt-6 max-w-[11ch]">Join the waiting list.</h2>
+		<div class="mt-12 grid gap-8 lg:grid-cols-[0.7fr_1fr] lg:items-end">
+			<p class="text-xl leading-8 text-white/75">Be first in line when Cuddy goes live.</p>
+			<div>
+				<WaitlistButton label="Join the Waiting List" inverse />
+				<p class="mt-2 font-mono text-[0.7rem] text-white/45">No spam. One email when it’s time to build.</p>
+				<a class="mt-5 inline-block border border-white px-4 py-3 font-mono text-xs uppercase tracking-[0.08em] text-white no-underline transition-colors hover:bg-white hover:text-signal" href="https://cal.com/vishrut-kumar-vifogn/cuddy-demo" target="_blank" rel="noreferrer">Schedule a 30-minute demo ↗</a>
+			</div>
+		</div>
+	</div>
+</section>

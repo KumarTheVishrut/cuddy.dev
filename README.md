@@ -1,46 +1,48 @@
-# Astro Starter Kit: Basics
+# Cuddy Waitlist
+
+Single-page early-access site for [getcuddy.dev](https://getcuddy.dev), built with Astro and Tailwind CSS.
+
+## Run locally
 
 ```sh
-npm create astro@latest -- --template basics
+npm install
+npm run dev
 ```
 
-> 🧑‍🚀 **Seasoned astronaut?** Delete this file. Have fun!
+Build the production output with:
 
-## 🚀 Project Structure
+```sh
+npm run build
+```
 
-Inside of your Astro project, you'll see the following folders and files:
+## Structure
 
 ```text
-/
-├── public/
-│   └── favicon.svg
-├── src
-│   ├── assets
-│   │   └── astro.svg
-│   ├── components
-│   │   └── Welcome.astro
-│   ├── layouts
-│   │   └── Layout.astro
-│   └── pages
-│       └── index.astro
-└── package.json
+src/
+├── components/
+│   ├── Hero.astro
+│   ├── Problem.astro
+│   ├── Features.astro
+│   ├── WhyNow.astro
+│   ├── FAQ.astro
+│   ├── FinalCTA.astro
+│   ├── WaitlistButton.astro
+│   ├── HubSpotModal.astro
+│   └── Footer.astro
+├── layouts/Layout.astro
+├── pages/index.astro
+└── styles/global.css
 ```
 
-To learn more about the folder structure of an Astro project, refer to [our guide on project structure](https://docs.astro.build/en/basics/project-structure/).
+## Before launch
 
-## 🧞 Commands
+- Replace `public/og-placeholder.svg` with the final 1200×630 social image and update its path in `src/layouts/Layout.astro` if needed.
+- Replace or refine `public/favicon.svg` when the final brand mark is ready.
 
-All commands are run from the root of the project, from a terminal:
+## HubSpot
 
-| Command                   | Action                                           |
-| :------------------------ | :----------------------------------------------- |
-| `npm install`             | Installs dependencies                            |
-| `npm run dev`             | Starts local dev server at `localhost:4321`      |
-| `npm run build`           | Build your production site to `./dist/`          |
-| `npm run preview`         | Preview your build locally, before deploying     |
-| `npm run astro ...`       | Run CLI commands like `astro add`, `astro check` |
-| `npm run astro -- --help` | Get help using the Astro CLI                     |
+Every “Join the Waiting List” button opens an accessible modal containing the HubSpot form for portal `246902664` and form `4086ff56-676d-4c5c-9c9a-4b15c9187cf0`. The embed configuration lives in `src/components/HubSpotModal.astro`.
 
-## 👀 Want to learn more?
+## Firebase later
 
-Feel free to check [our documentation](https://docs.astro.build) or jump into our [Discord server](https://astro.build/chat).
+The site now builds as fully static output, including the client-side HubSpot embed. It can be served directly through Firebase Hosting without a Cloud Function for waitlist submissions.

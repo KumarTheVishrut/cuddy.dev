@@ -1,0 +1,117 @@
+@import 'tailwindcss';
+
+@theme {
+	--font-sans: 'Arial Nova', 'Helvetica Neue', Arial, sans-serif;
+	--font-mono: 'SFMono-Regular', Consolas, 'Liberation Mono', monospace;
+	--color-ink: #ffffff;
+	--color-paper: #0000f2;
+	--color-muted: #5151f5;
+	--color-line: #0000f2;
+	--color-signal: #0000f2;
+}
+
+:root {
+	color-scheme: light;
+	font-family: var(--font-sans);
+	background: var(--color-ink);
+	color: var(--color-paper);
+	font-synthesis: none;
+	text-rendering: optimizeLegibility;
+}
+
+* { box-sizing: border-box; }
+
+html {
+	scroll-behavior: smooth;
+	background: var(--color-ink);
+}
+
+body {
+	margin: 0;
+	min-width: 320px;
+	min-height: 100vh;
+	background:
+		linear-gradient(rgba(0, 0, 242, 0.045) 1px, transparent 1px),
+		linear-gradient(90deg, rgba(0, 0, 242, 0.045) 1px, transparent 1px),
+		var(--color-ink);
+	background-size: 64px 64px;
+}
+
+::selection { background: var(--color-signal); color: var(--color-paper); }
+a, button, input, summary { -webkit-tap-highlight-color: transparent; }
+button, input { font: inherit; }
+
+.shell { width: min(100% - 2rem, 84rem); margin-inline: auto; }
+.section-rule { border-top: 1px solid var(--color-line); }
+.eyebrow {
+	font-family: var(--font-mono);
+	font-size: 0.72rem;
+	line-height: 1;
+	letter-spacing: 0.12em;
+	text-transform: uppercase;
+	color: var(--color-signal);
+}
+.display {
+	font-size: clamp(3rem, 8.8vw, 8rem);
+	font-weight: 700;
+	line-height: 0.86;
+	letter-spacing: -0.075em;
+}
+.section-title {
+	font-size: clamp(2.5rem, 6vw, 5.5rem);
+	font-weight: 700;
+	line-height: 0.93;
+	letter-spacing: -0.06em;
+}
+.skip-link {
+	position: fixed;
+	top: 0.75rem;
+	left: 0.75rem;
+	z-index: 100;
+	transform: translateY(-200%);
+	background: var(--color-signal);
+	color: #ffffff;
+	padding: 0.7rem 1rem;
+	font-weight: 700;
+}
+.skip-link:focus { transform: translateY(0); }
+
+.waitlist-trigger {
+	border: 1px solid var(--color-signal);
+	border-radius: 0;
+	background: var(--color-signal);
+	color: #ffffff;
+	padding: 1rem 1.25rem;
+	font-weight: 800;
+	white-space: nowrap;
+	cursor: pointer;
+	transition: background 160ms ease, color 160ms ease;
+}
+.waitlist-trigger:hover { background: #ffffff; color: var(--color-signal); }
+.waitlist-trigger:focus-visible {
+	outline: 2px solid var(--color-signal);
+	outline-offset: 3px;
+}
+
+.blue-panel .eyebrow { color: #ffffff; }
+.waitlist-trigger--inverse {
+	border-color: #ffffff;
+	background: #ffffff;
+	color: var(--color-signal);
+}
+.waitlist-trigger--inverse:hover {
+	background: transparent;
+	color: #ffffff;
+}
+.waitlist-trigger--inverse:focus-visible {
+	outline-color: #ffffff;
+}
+
+@media (prefers-reduced-motion: reduce) {
+	html { scroll-behavior: auto; }
+	*, *::before, *::after {
+		animation-duration: 0.01ms !important;
+		animation-iteration-count: 1 !important;
+		transition-duration: 0.01ms !important;
+	}
+}

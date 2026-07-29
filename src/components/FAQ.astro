@@ -1,0 +1,28 @@
+---
+const questions = [
+	{ question: 'Will this replace my sales team?', answer: 'No. It replaces the busywork before the close. Your people keep the part that needs people.' },
+	{ question: 'How is this different from Clay, Apollo, or an AI SDR tool?', answer: 'Those are components. Cuddy is the system running them — deciding what happens next and executing it.' },
+	{ question: 'What does early access mean?', answer: 'You get onboarded pre-launch, direct input into the roadmap, and founding pricing.' },
+];
+---
+
+<section class="section-rule py-24 sm:py-32" aria-labelledby="faq-title">
+	<div class="shell grid gap-12 lg:grid-cols-[0.45fr_1fr]">
+		<div>
+			<p class="eyebrow">Chart notes / 04</p>
+			<h2 id="faq-title" class="mt-5 text-5xl font-bold tracking-[-0.06em] sm:text-7xl">Objections.</h2>
+			<p class="mt-5 font-mono text-sm text-muted">Let’s save the follow-up email.</p>
+		</div>
+		<div class="border-t border-line">
+			{questions.map((item, index) => (
+				<details class="group border-b border-line">
+					<summary class="flex cursor-pointer list-none items-center justify-between gap-6 py-7 text-xl font-bold marker:content-none sm:text-2xl">
+						<span><span class="mr-4 font-mono text-xs font-normal text-signal">0{index + 1}</span>{item.question}</span>
+						<span class="font-mono text-xl font-normal text-signal transition-transform group-open:rotate-45" aria-hidden="true">+</span>
+					</summary>
+					<p class="max-w-2xl pb-7 pl-10 text-lg leading-7 text-muted">{item.answer}</p>
+				</details>
+			))}
+		</div>
+	</div>
+</section>

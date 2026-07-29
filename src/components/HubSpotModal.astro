@@ -1,0 +1,143 @@
+<dialog id="waitlist-dialog" aria-labelledby="waitlist-title">
+	<div class="modal-shell">
+		<header class="modal-header">
+			<div>
+				<p class="modal-eyebrow">Cuddy / Early access</p>
+				<h2 id="waitlist-title">Join the waiting list.</h2>
+			</div>
+			<button type="button" class="modal-close" data-waitlist-close aria-label="Close waiting list form">
+				Close ×
+			</button>
+		</header>
+
+		<p class="modal-copy">
+			Leave your details. We’ll contact you when it’s time to build.
+		</p>
+
+		<div
+			class="hs-form-frame"
+			data-region="na2"
+			data-form-id="4086ff56-676d-4c5c-9c9a-4b15c9187cf0"
+			data-portal-id="246902664"
+		></div>
+	</div>
+</dialog>
+
+<script is:inline src="https://js-na2.hsforms.net/forms/embed/246902664.js" defer></script>
+
+<script>
+	const dialog = document.querySelector<HTMLDialogElement>('#waitlist-dialog');
+	const openButtons = document.querySelectorAll<HTMLButtonElement>('[data-waitlist-open]');
+	const closeButton = dialog?.querySelector<HTMLButtonElement>('[data-waitlist-close]');
+	let returnFocus: HTMLButtonElement | null = null;
+
+	for (const button of openButtons) {
+		button.addEventListener('click', () => {
+			if (!dialog) return;
+			returnFocus = button;
+			dialog.showModal();
+		});
+	}
+
+	closeButton?.addEventListener('click', () => dialog?.close());
+
+	dialog?.addEventListener('click', (event) => {
+		if (event.target === dialog) dialog.close();
+	});
+
+	dialog?.addEventListener('close', () => {
+		returnFocus?.focus();
+		returnFocus = null;
+	});
+</script>
+
+<style>
+	dialog {
+		width: min(100% - 1.5rem, 44rem);
+		max-height: calc(100dvh - 1.5rem);
+		margin: auto;
+		padding: 0;
+		overflow: auto;
+		border: 2px solid #0000f2;
+		background: #ffffff;
+		color: #0000f2;
+		box-shadow: 12px 12px 0 #0000f2;
+	}
+
+	dialog::backdrop {
+		background: rgb(0 0 242 / 72%);
+		backdrop-filter: blur(3px);
+	}
+
+	.modal-shell {
+		padding: clamp(1.25rem, 4vw, 2.5rem);
+	}
+
+	.modal-header {
+		display: flex;
+		align-items: flex-start;
+		justify-content: space-between;
+		gap: 1.5rem;
+		border-bottom: 1px solid #0000f2;
+		padding-bottom: 1.25rem;
+	}
+
+	.modal-eyebrow {
+		margin: 0 0 0.65rem;
+		font-family: var(--font-mono);
+		font-size: 0.67rem;
+		letter-spacing: 0.12em;
+		text-transform: uppercase;
+	}
+
+	h2 {
+		margin: 0;
+		font-size: clamp(2rem, 7vw, 4rem);
+		font-weight: 700;
+		line-height: 0.92;
+		letter-spacing: -0.055em;
+	}
+
+	.modal-close {
+		flex: none;
+		border: 1px solid #0000f2;
+		background: #ffffff;
+		color: #0000f2;
+		padding: 0.65rem 0.8rem;
+		font-family: var(--font-mono);
+		font-size: 0.68rem;
+		text-transform: uppercase;
+		cursor: pointer;
+	}
+
+	.modal-close:hover,
+	.modal-close:focus-visible {
+		background: #0000f2;
+		color: #ffffff;
+	}
+
+	.modal-copy {
+		margin: 1.25rem 0 1.5rem;
+		max-width: 34rem;
+		line-height: 1.6;
+	}
+
+	.hs-form-frame {
+		min-height: 21rem;
+	}
+
+	@media (max-width: 540px) {
+		dialog {
+			box-shadow: 6px 6px 0 #0000f2;
+		}
+
+		.modal-header {
+			flex-direction: column-reverse;
+			gap: 1rem;
+		}
+
+		.modal-close {
+			align-self: flex-end;
+		}
+	}
+</style>

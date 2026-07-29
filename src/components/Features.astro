@@ -1,0 +1,46 @@
+---
+const features = [
+	{ number: '#1', label: 'Research', title: 'Zero Manual Grunt Work', copy: 'Continuous account enrichment, buying-committee mapping, and signal tracking across funding, hiring, and tech-stack changes.', visual: ['1,204 accounts indexed', '87 committees mapped', '24 signals / hour'] },
+	{ number: '#2', label: 'Detect', title: 'Instant Speed-to-Lead', copy: 'An intent signal fires. Cuddy responds in minutes with a message grounded in what is actually happening at that account now.', visual: ['signal: VP Sales hired', 'context verified', 'response: 02m 14s'] },
+	{ number: '#3', label: 'Execute', title: 'Predictable Revenue at Scale', copy: 'Outbound at the volume of a 20-person team, with the personalization of a top AE, running continuously.', visual: ['research → target', 'target → sequence', 'sequence → meeting'] },
+];
+---
+
+<section id="protocol" class="section-rule py-24 sm:py-32" aria-labelledby="features-title">
+	<div class="shell">
+		<div class="mb-20 flex flex-col justify-between gap-8 md:flex-row md:items-end">
+			<div>
+				<p class="eyebrow">Diagnosis / 02</p>
+				<h2 id="features-title" class="section-title mt-5">What Cuddy<br />Actually Does</h2>
+			</div>
+			<p class="max-w-sm font-mono text-sm leading-6 text-muted">One operator. Every pre-close workflow. No tab juggling. No dropped handoffs.</p>
+		</div>
+
+		<div>
+			{features.map((feature) => (
+				<article class="grid gap-10 border-t border-line py-14 lg:grid-cols-[0.22fr_0.8fr_0.9fr] lg:items-start">
+					<p class="font-mono text-sm text-signal">{feature.number} <span class="text-paper">{feature.label}</span></p>
+					<div>
+						<h3 class="max-w-[11ch] text-4xl font-bold leading-[0.95] tracking-[-0.055em] sm:text-6xl">{feature.title}</h3>
+						<p class="mt-6 max-w-lg text-lg leading-7 text-muted">{feature.copy}</p>
+					</div>
+					<div class="relative overflow-hidden border border-signal bg-signal p-5 font-mono text-xs text-white">
+						<div class="mb-9 flex justify-between border-b border-white/30 pb-3 text-[0.65rem] uppercase tracking-[0.12em] text-white/70">
+							<span>process / {feature.label.toLowerCase()}</span><span>running</span>
+						</div>
+						<div class="space-y-4">
+							{feature.visual.map((line, index) => (
+								<div class="grid grid-cols-[1.5rem_1fr_auto] items-center gap-3">
+									<span class="text-white">0{index + 1}</span><span class="text-white/75">{line}</span><span class="text-white">✓</span>
+								</div>
+							))}
+						</div>
+						<div class="mt-8 h-px w-full bg-white/30">
+							<div class="h-px bg-white" style={`width: ${feature.number === '#1' ? '78%' : feature.number === '#2' ? '91%' : '84%'}`} />
+						</div>
+					</div>
+				</article>
+			))}
+		</div>
+	</div>
+</section>

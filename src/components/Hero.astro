@@ -1,0 +1,94 @@
+---
+import { Image } from 'astro:assets';
+import cuddyPortrait from '../assets/cuddy-portrait.png';
+import WaitlistButton from './WaitlistButton.astro';
+---
+
+<header class="min-h-screen overflow-hidden">
+	<nav class="shell flex items-center justify-between border-b border-line py-5" aria-label="Primary">
+		<a href="/" class="flex items-center gap-3 no-underline" aria-label="Cuddy home">
+			<span class="grid h-8 w-8 place-items-center bg-signal font-mono text-sm font-black text-white">C/</span>
+			<span class="text-xl font-black tracking-[-0.06em] text-paper">CUDDY</span>
+		</a>
+		<div class="flex items-center gap-5 font-mono text-[0.7rem] uppercase tracking-[0.1em]">
+			<a class="hidden text-muted no-underline hover:text-paper md:block" href="#protocol">Protocol</a>
+			<a class="hidden text-paper no-underline hover:text-signal sm:block" href="https://x.com/getcuddydotdev" target="_blank" rel="noreferrer" aria-label="Cuddy on X (opens in a new tab)">@getcuddydotdev ↗</a>
+			<a class="border border-signal bg-signal px-3 py-2 text-white no-underline transition-colors hover:bg-white hover:text-signal" href="https://cal.com/vishrut-kumar-vifogn/cuddy-demo" target="_blank" rel="noreferrer" aria-label="Schedule a 30-minute Cuddy demo (opens in a new tab)">30-min demo ↗</a>
+		</div>
+	</nav>
+
+	<div class="shell grid min-h-[calc(100vh-73px)] content-center gap-14 py-14 lg:grid-cols-[1.04fr_0.96fr] lg:items-center lg:gap-16">
+		<div class="relative z-10">
+			<div class="mb-8 inline-flex items-center gap-2 border border-line px-3 py-2 font-mono text-[0.68rem] uppercase tracking-[0.08em] text-muted">
+				<span class="h-1.5 w-1.5 animate-pulse bg-signal"></span>
+				In the forge. Early access opens soon.
+			</div>
+			<h1 class="display max-w-[10ch]">
+				Scale Your Pipeline.<br />
+				<span class="text-signal">Not Your Payroll.</span>
+			</h1>
+			<p class="mb-8 mt-10 max-w-xl text-[1.05rem] leading-7 text-signal/75 sm:text-xl sm:leading-8">
+				Cuddy is an AI that runs your entire GTM and RevOps stack — researching accounts,
+				finding buyers, and executing outreach the moment intent signals fire. Your team just closes.
+			</p>
+			<WaitlistButton label="Join the Waiting List" />
+			<a class="mt-2 inline-block font-mono text-xs uppercase tracking-[0.08em] text-signal underline decoration-signal/40 underline-offset-4 hover:decoration-signal" href="https://cal.com/vishrut-kumar-vifogn/cuddy-demo" target="_blank" rel="noreferrer">Prefer a conversation? Schedule a 30-minute demo ↗</a>
+		</div>
+
+		<figure class="relative mx-auto w-full max-w-[38rem] lg:mr-0">
+			<div class="absolute -inset-3 border border-signal/50" aria-hidden="true"></div>
+			<div class="relative overflow-hidden bg-white">
+				<div class="absolute left-0 top-0 z-10 flex w-full items-center justify-between bg-signal px-4 py-2 font-mono text-[0.65rem] uppercase tracking-[0.13em] text-white">
+					<span>Cuddy / operator 001</span>
+					<span>online</span>
+				</div>
+				<Image
+					src={cuddyPortrait}
+					alt="Cuddy, rendered as an electric-blue line portrait"
+					class="aspect-[4/5] h-full w-full object-cover object-center"
+					loading="eager"
+					fetchpriority="high"
+					quality={82}
+				/>
+			</div>
+
+			<div class="relative z-20 -mt-24 ml-4 mr-[-0.5rem] border border-signal bg-signal font-mono text-xs shadow-[10px_10px_0_#0000f2] sm:ml-12">
+				<div class="flex items-center justify-between border-b border-white/30 px-4 py-3 text-[0.65rem] uppercase tracking-[0.13em] text-white/70">
+					<span>cuddy / live diagnosis</span>
+					<span class="flex items-center gap-2 text-white"><i class="h-1.5 w-1.5 bg-white"></i> active</span>
+				</div>
+				<div class="min-h-36 p-4 leading-7" aria-live="off">
+					<p class="text-white/70">$ run gtm --autonomous</p>
+					<p id="terminal-line" class="text-white"><span class="text-white">&gt;</span> scanning 1,204 target accounts<span class="terminal-cursor">_</span></p>
+				</div>
+			</div>
+			<figcaption class="mt-7 text-right font-mono text-[0.65rem] uppercase tracking-[0.13em] text-muted">
+				The diagnosis runs continuously.
+			</figcaption>
+		</figure>
+	</div>
+</header>
+
+<script>
+	const terminal = document.querySelector('#terminal-line');
+	const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+	const messages = [
+		'scanning 1,204 target accounts...',
+		'3 buying signals detected...',
+		'mapping 17 decision-makers...',
+		'drafting account-specific outreach...',
+		'sequence live. humans can close now.',
+	];
+	if (terminal && !reducedMotion) {
+		let messageIndex = 0;
+		window.setInterval(() => {
+			messageIndex = (messageIndex + 1) % messages.length;
+			terminal.innerHTML = `<span class="text-white">&gt;</span> ${messages[messageIndex]}<span class="terminal-cursor">_</span>`;
+		}, 1900);
+	}
+</script>
+
+<style>
+	.terminal-cursor { margin-left: 0.2rem; color: #ffffff; animation: blink 0.9s steps(1) infinite; }
+	@keyframes blink { 50% { opacity: 0; } }
+</style>

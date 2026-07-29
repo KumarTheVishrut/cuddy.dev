@@ -1,0 +1,21 @@
+---
+interface Props {
+	label: string;
+	inverse?: boolean;
+}
+
+const { label, inverse = false } = Astro.props;
+---
+
+<button
+	type="button"
+	class:list={[
+		'waitlist-trigger',
+		inverse && 'waitlist-trigger--inverse',
+	]}
+	data-waitlist-open
+	aria-haspopup="dialog"
+	aria-controls="waitlist-dialog"
+>
+	{label}
+</button>
